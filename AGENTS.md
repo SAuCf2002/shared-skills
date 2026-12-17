@@ -44,13 +44,15 @@ When the user requests a local commit or submission:
 After completing the commit workflow, or when submitting existing local commits:
 
 1. Verify the current branch's PR state and inspect all commits and the full diff to be sent, including previously unpushed commits. Ensure the submission matches the requested scope and contains no secrets. For an existing PR, confirm that it targets `main`; resolve unexpected divergence without force-pushing.
-2. Push only the reviewed collection branch. On success, create its PR if none exists, or update the existing open PR. Keep the PR description accurate for the cumulative changes and report the commits and changes added by this submission. If the push succeeds but PR creation or update fails, report both outcomes; check for an existing PR before retrying creation.
+2. Push only the reviewed collection branch. On success, create its PR if none exists, or update the existing open PR. Keep the PR description accurate for the cumulative changes using the PR text format below; report the commits and changes added by this submission to the user separately. If the push succeeds but PR creation or update fails, report both outcomes; check for an existing PR before retrying creation.
 3. Verify the PR URL, source branch, base branch, and head commit against the submitted commit. Leave the collection branch checked out. A successful submission ends with the PR ready for the user's review, not with a new branch or a merge.
 4. Recheck local status and report any edits or commits not included in the submission. Each update changes the review scope; tell the user to review the latest PR revision before merging. If new changes arrive during submission, identify them as pending rather than claiming they were sent.
 
 ## Commit and PR text
 
 Write commit messages in English. Write PR titles and descriptions in Chinese, keeping paths, code identifiers, upstream URLs, and required attribution trailers unchanged.
+
+Apart from required attribution, PR descriptions contain only change descriptions, grouped into top-level bullets by file or folder. Use nested bullets for distinct changes within a file or folder. Omit check/test results and review-focus sections; report execution outcomes to the user separately.
 
 Use paths relative to this repository's root in commit messages, PR text, and change reports. For example, use `AGENTS.md` or `matt/writing-for-agents/SKILL.md`, not absolute machine paths or paths through a consuming project's symlink. Use `/` between path components.
 
